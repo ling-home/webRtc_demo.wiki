@@ -52,7 +52,7 @@ ccclassroom-base.jar已经混淆过，如果需要对应用进行混淆，需要
 ### 3.1 导入jar
 |            名称                            | 描述      |
 | :--------------------------------------- | :------- | 
-| ccclassroom-base.jar	 | CC猎豹核心jar包	 | 
+| ccclassroom-base.jar	 | CC基础SDK版本核心jar包	 | 
 
 ### 3.2 导入so
 |            名称                            | 描述      |
@@ -69,7 +69,7 @@ compile('io.socket:socket.io-client:0.8.3') {
 compile 'com.squareup.okhttp3:okhttp:3.8.1'
 compile files('libs/ccclassroom-base.jar')
 ```
-### 3.4 创建SDK实例和视频数据输入代理
+### 3.4 创建SDK实例
 
 创建SDK实例：
 
@@ -128,8 +128,9 @@ compile files('libs/ccclassroom-base.jar')
     }
 ```
 
-### 3.5 加入直播间
+### 3.5 加入直播间和直播间开始结束的接口
 
+加入直播间的接口：
 ```java
 mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
             @Override
@@ -145,25 +146,10 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
             }
         });
 ```
-### 3.6 预览本地流
+开始直播：
 
-下面的代码是将本地相机渲染出来：
 ```java
-@OnClick(R.id.id_preview)
-    void preview() {
-        if (mLocalStream != null) {
-            try {
-                mLocalStream.attach(mLocalRenderer);
-                mPreviewBtn.setEnabled(false);
-            } catch (StreamException ignored) {
-            }
-        }
-    }
-```
-### 3.7 开始直播
-
-下面是开始直播代码：
-```java
+@OnClick(R.id.id_start)
     void start() {
         mAtlasClient.startLive(new CCAtlasCallBack<Void>() {
             @Override
@@ -178,12 +164,10 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
         });
     }
 ```
+结束直播：
 
-### 3.8 结束直播
-
-下面代码是结束直播：
 ```java
- @OnClick(R.id.id_stop)
+@OnClick(R.id.id_stop)
     void stop() {
         mAtlasClient.stopLive(new CCAtlasCallBack<Void>() {
             @Override
@@ -196,11 +180,103 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
                 showToast("stop live failed [ " + errMsg + " ]");
             }
         });
-    }
+```
+### 3.6 推流调用接口
 
+下面是推流端代码：
+```java
+ mAtlasClient.publish(new CCAtlasCallBack<Void>() {
+                @Override
+                public void onSuccess(Void aVoid) {
+                    isPublish = true;
+                    dismissProgress();
+                    showToast("publish success");
+                    mPublishBtn.setSelected(!mPublishBtn.isSelected());
+                    mPublishBtn.setText(mPublishBtn.isSelected() ? "停止发布" : "发布");
+                }
+
+                @Override
+                public void onFailure(int errCode, String errMsg) {
+                    dismissProgress();
+                    showToast("publish failed [ " + errMsg + " ]");
+                }
+            });
+```
+### 3.7 取消推流接口调用
+
+下面取消推流接口调用代码：
+```java
+    mAtlasClient.unpublish(new CCAtlasCallBack<Void>() {
+                @Override
+                public void onSuccess(Void aVoid) {
+                    isPublish = false;
+                    dismissProgress();
+                    showToast("unpublish success");
+                    mPublishBtn.setSelected(!mPublishBtn.isSelected());
+                    mPublishBtn.setText(mPublishBtn.isSelected() ? "停止发布" : "发布");
+                }
+
+                @Override
+                public void onFailure(int errCode, String errMsg) {
+                    dismissProgress();
+                    showToast("unpublish failed [ " + errMsg + " ]");
+                }
+            });
 ```
 
-### 3.8 切换摄像头
+### 3.8 订阅流接口调用
+
+下面代码是订阅流接口：
+```java
+ mAtlasClient.subscribe(mStream, new CCAtlasCallBack<CCStream>() {
+             @Override
+            public void onSuccess(CCStream stream) {
+               dismissProgress();
+               showToast("subscribe success");
+               mSubscribeBtn.setSelected(!mSubscribeBtn.isSelected());
+                        mSubscribeBtn.setText(mSubscribeBtn.isSelected() ? "取消订阅" : "订阅");
+                        try {
+                            mStream.attach(mRemoteMixRenderer);
+                        } catch (StreamException ignored) {
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(int errCode, String errMsg) {
+                        dismissProgress();
+                        showToast("subscribe failed [ " + errMsg + " ]");
+                    }
+                });
+```
+
+### 3.8 取消订阅流接口
+
+下面是取消订阅流接口代码：
+```java
+mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        dismissProgress();
+                        showToast("unsubscribe success");
+                        mSubscribeBtn.setSelected(!mSubscribeBtn.isSelected());
+                        mSubscribeBtn.setText(mSubscribeBtn.isSelected() ? "取消订阅" : "订阅");
+                        try {
+                            mStream.detach(mRemoteMixRenderer);
+                        } catch (StreamException ignored) {
+                        } finally {
+                            mRemoteMixRenderer.cleanFrame();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(int errCode, String errMsg) {
+                        dismissProgress();
+                        showToast("unsubscribe failed [ " + errMsg + " ]");
+                    }
+                });
+```
+
+### 3.9 切换摄像头
 
 下面是切换摄像头代码：
 ```java
@@ -220,37 +296,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
         });
     }
 ```
-### 3.9 观看端下麦
 
-观看端停止向atlas推流，并切换本地输出流为rtmp流：
-```java
-mAtlasClient.unpublish(new CCAtlasCallBack<CCStream>() {
-
-            @Override
-            public void onSuccess(CCStream ccStream) {
-                dismissProgress();
-                showToast("unpublish Success");
-                try {
-                    ccStream.attach(mLocalRenderer);
-                    lianmaiStop = ccStream;
-                } catch (StreamException e) {
-                    e.printStackTrace();
-                }
-                isLive = false;
-                mlianmai_normal.setVisibility(View.VISIBLE);
-                mlianmai_pressed.setVisibility(View.GONE);
-                mlianmai_pressed.setEnabled(true);
-                isVideoSurface = true;
-                status = true;
-            }
-
-            @Override
-            public void onFailure(int errCode, String errMsg) {
-                dismissProgress();
-                showToast(errMsg);
-            }
-        });
-```
 ## 4.功能使用
 
 ### 4.1 获取流状态
