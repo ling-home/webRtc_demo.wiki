@@ -316,62 +316,96 @@ mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
 * 结束直播接口mAtlasClient.stopLive(new CCAtlasCallBack<Void>())
 * 回调实例new CCAtlasCallBack<Void>
 ### 4.4 推流/取消推流
+
 推本地相机的流到atlas服务器：
 * 推流的方法void publish()
 * 推流接口mAtlasClient.publish(new CCAtlasCallBack<Void>())
+
 取消推相机本地流到atlas服务器：
 * 取消推流的方法void publish()
 * 取消推流接口mAtlasClient.unpublish(new CCAtlasCallBack<Void>())
 ### 4.5 拉流/取消拉流
+
 从atlas服务端拉流：
 * 拉流方法 void subscribe() 
 * 拉流接口 mAtlasClient.subscribe(mStream, new CCAtlasCallBack<CCStream>())
+
 取消从atlas服务端拉流：
 * 取消拉流方法 void subscribe() 
 * 取消拉流接口 mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>())
 ### 4.6 添加RTMP推流/取消RTMP推流
+
 添加RTMP流到atlas服务端：
 * 添加RTMP流方法 void pushRtmp() 
 * 添加RTMP流接口 mAtlasClient.addExternalOutput(rtmp, new CCAtlasCallBack<Void>())
+
 取消RTMP流到atlas服务端：
+
 * 取消添加RTMP流方法 void pushRtmp()
 * 取消添加RTMP流接口  mAtlasClient.removeExternalOutput(rtmp, new CCAtlasCallBack<Void>())
+
 ### 4.7 切换摄像头
+
 切换摄像头，前置摄像头和后置摄像头：
+
 * 切换摄像头方法 void switchCamera() 
 * 切换摄像头接口 mAtlasClient.switchCamera(new CCAtlasCallBack<Boolean>())
+
 ### 4.8 开启本地视频/关闭本地视频
+
 开启本地视频流，也就是相机采集的视频：
+
 * 开启相机视频方法void disableLocalVideo()
 * 开启相机视频的接口mLocalStream.enableVideo();
+
 关闭本地视频，也就是关闭相机采集的视频：
+
 * 关闭相机视频方法void disableLocalVideo()
 * 关闭相机视频的接口 mLocalStream.disableVideo();
+
 ### 4.9 开启本地音频/关闭本地音频
+
 开启本地视频流的音频，也就是相机采集的音频流：
+
 * 开启本地音频方法 void disableLocalAduio()
 * 开启本地音频的接口 mLocalStream.enableAudio();
+
 关闭本地视频流的音频，也就是关闭相机采集的音频流：
+
 * 关闭本地音频方法 void disableLocalAduio()
 * 关闭本地音频的接口 mLocalStream.disableAudio();
+
 ### 4.10 开启远程视频/关闭远程视频
+
 订阅流视频的开启：
+
 * 开启远程视频方法void disableRemoteVideo() 
 * 开启远程视频的接口mStream.enableVideo();
+
 订阅流视频的关闭：
+
 * 关闭远程视频方法void disableRemoteVideo() 
 * 关闭远程视频的接口 mStream.disableVideo();
+
 ### 4.11 开启远程音频/关闭远程音频
+
 订阅流音频的开启：
+
 * 开启远程音频方法  void disableRemoteAudio() 
 * 开启远程音频的接口  mStream.enableAudio();
+
 订阅流音频的关闭：
+
 * 关闭远程音频方法  void disableRemoteAudio() 
 * 关闭远程音频的接口 mStream.disableAudio();
+
 ### 4.12 拍照
+
 拍照功能：
+
 * 拍照方法void takePic()
 * 拍照接口mLocalRenderer.getBitmap(new CCSurfaceRenderer.OnShotCallback())
+
 ## 5.API查询
 Doc目录打开index.html文件
 
