@@ -29,10 +29,8 @@
 ### 2.2 混淆配置
 ccclassroom-base.jar已经混淆过，如果需要对应用进行混淆，需要在混淆的配置文件增加如下代码，以防止SDK的二次混淆：
 ```
--keep public class com.bokecc.sdk.mobile.**{*;}
--keep public class tv.**{*;}
--keep public interface com.bokecc.sdk.mobile.**{*;}
--keep public class org.webrtc.**{*;}
+-keep public class com.bokecc.sskt.base.**{*;}
+-keep public interface com.bokecc.sskt.base.**{*;}
 ```
 
 ## 3.快速集成
