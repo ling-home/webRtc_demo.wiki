@@ -62,7 +62,55 @@ compile 'com.squareup.okhttp3:okhttp:3.8.1'
 compile files('libs/ccclassroom-base.jar')
 
 ```
-### 3.4 创建SDK实例
+### 3.4初始化渲染器以及布局控件
+预览展示控件和订阅展示控件：
+```java
+<android.support.constraint.ConstraintLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context="ccsskt.bokecc.base.example.MainActivity">
+
+        <LinearLayout
+            android:id="@+id/id_local_container"
+            android:layout_width="0dp"
+            android:layout_height="270dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1"/>
+
+        <LinearLayout
+            android:id="@+id/id_remote_mix_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/id_local_container"
+            app:layout_constraintVertical_weight="1"/>
+<android.support.constraint.ConstraintLayout
+```
+初始化渲染器：
+```java
+ private void initRenderer() {
+        mLocalRenderer = new CCSurfaceRenderer(this);
+        mLocalRenderer.init(mAtlasClient.getEglBase().getEglBaseContext(), null);
+        mLocalRenderer.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
+        mLocalContainer.addView(mLocalRenderer);
+
+        mRemoteMixRenderer = new CCSurfaceRenderer(this);
+        mRemoteMixRenderer.init(mAtlasClient.getEglBase().getEglBaseContext(), null);
+        mRemoteMixRenderer.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
+        mRemoteMixContainer.addView(mRemoteMixRenderer);
+    }
+```
+### 3.5 创建SDK实例
 
 创建SDK实例：
 
@@ -121,7 +169,7 @@ compile files('libs/ccclassroom-base.jar')
     }
 ```
 
-### 3.5 加入直播间和直播间开始结束的接口
+### 3.6 加入直播间和直播间开始结束的接口
 
 加入直播间的接口：
 ```java
@@ -174,7 +222,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
             }
         });
 ```
-### 3.6 推流调用接口
+### 3.7 推流调用接口
 
 下面是推流端代码：
 ```java
@@ -195,7 +243,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
                 }
             });
 ```
-### 3.7 取消推流接口调用
+### 3.8 取消推流接口调用
 
 下面取消推流接口调用代码：
 ```java
@@ -217,7 +265,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
             });
 ```
 
-### 3.8 订阅流接口调用
+### 3.9 订阅流接口调用
 
 下面代码是订阅流接口：
 ```java
@@ -242,7 +290,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
                 });
 ```
 
-### 3.9 取消订阅流接口
+### 3.10 取消订阅流接口
 
 下面是取消订阅流接口代码：
 ```java
@@ -269,7 +317,7 @@ mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
                 });
 ```
 
-### 3.9 切换摄像头
+### 3.11 切换摄像头
 
 下面是切换摄像头代码：
 ```java
