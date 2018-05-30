@@ -449,21 +449,33 @@ mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
 Doc目录打开index.html文件
 
 ## 6.Q&A
-### 6.1 网络库兼容的问题
+### 6.1 无法拉流
 
-建议一：
-```gradle
-compile 'com.squareup.okhttp3:okhttp:3.8.1'
-compile('io.socket:socket.io-client:0.8.3') {
-	exclude group: 'org.json', module: 'json'
-}
-```
+* 首先开始预览，开始直播
+* 然后发布（推流），在去订阅流。
 
-建议二：
-```gradle
-compile 'com.squareup.okhttp3:okhttp:3.3.1'
-compile('io.socket:socket.io-client:0.7.0') {
-	exclude group: 'org.json', module: 'json'
-}
+### 6.2 推荐权限声明
+在AndroidManifest.xml声明权限：
 ```
-最好还是使用最高的版本使用建议一，由于需要和服务端兼容，目前支持的io.sokcet版本最高是0.8.3。
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_LOGS"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+    <uses-feature
+        android:glEsVersion="0x00020000"
+        android:required="true">
+    </uses-feature>
+```
