@@ -31,6 +31,10 @@ ccclassroom-base.jar已经混淆过，如果需要对应用进行混淆，需要
 ```
 -keep public class com.bokecc.sskt.base.**{*;}
 -keep public interface com.bokecc.sskt.base.**{*;}
+-keep public class com.intel.webrtc.base.**{*;}
+-keep public interface com.intel.webrtc.base.**{*;}
+-keep public class com.intel.webrtc.conference.**{*;}
+-keep public interface com.intel.webrtc.conference.**{*;}
 ```
 
 ## 3.快速集成
