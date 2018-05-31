@@ -35,6 +35,8 @@ ccclassroom-base.jar已经混淆过，如果需要对应用进行混淆，需要
 -keep public interface com.intel.webrtc.base.**{*;}
 -keep public class com.intel.webrtc.conference.**{*;}
 -keep public interface com.intel.webrtc.conference.**{*;}
+-keep public class org.webrtc.**{*;}
+-keep public interface org.webrtc.**{*;}
 ```
 
 ## 3.快速集成
