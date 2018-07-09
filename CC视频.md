@@ -233,58 +233,20 @@ public synchronized void SubscribeStream(CCStream remoteStream, CCAtlasCallBack<
 
 ### 1.3.1 监听有流可订阅事件
 
-将房间内推出的流订阅到本地显示
+监听atlas的流服务事件，如果是使用了排麦组件，通过OnBarLeyClientObserver监听器通知排麦组件，如果不是则通过OnNotifyStreamListener监听器通知用户订阅
 
 ```javascript
-rtc.on('allow_sub', function (stream) {
-	// 订阅流
-	if(stream instanceof Woogeen.RemoteMixedStream){
-		console.log('是混合流,不定阅');
-	}else{
-		// 订阅流
-		rtc.trySubscribeStream({
-			tryStream: stream,
-			success:function(stream){
-				// 订阅流成功
-				var streamId = stream.id(); // 获取流id
-				console.log('订阅流成功', streamId);
-				//将视频动态插入盒子中
-				stream.show(streamId); // 将流显示到id为streamId的盒子中
-			},
-			fail: function(err){
-				console.log(err);
-			}
-		});
-	}
-});
+@Override
+public void onStreamAdded(RemoteStream remoteStream) {
 ```
 
-### 1.3.2 监听需要取消订阅流事件
-
-取消订阅已经移除房间的流
-
-```javascript
-rtc.on('unSub', function(stream){
-	rtc.unSubscribeStream({
-		unSubStream: stream,
-		success:function(id){
-			console.log('取消订阅成功', id);
-		},
-		fail: function(err){
-			console.log('取消订阅失败', err);
-		}
-	});
-});
-```
-
-### 1.3.3 监听通知移除流事件
+### 1.3.2 监听通知移除流事件
 
 房间内有流移除会收到此通知
 
 ```javascript
-rtc.on('stream_removed', function (stream) {
-	// 删除显示该流用的界面dom
-	$('#'+ stream.id()).remove();
+    @Override
+    public void onStreamRemoved(RemoteStream remoteStream) {
 });
 ```
 
