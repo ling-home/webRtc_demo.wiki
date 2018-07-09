@@ -11,12 +11,7 @@
 
 ### 0.1.1 登录成功
 
-```javascript
-rtc.on('login_success', function (data) {
-	// 登录成功
-	console.log(data,'login_success');
-});
-```
+join登录成功以后，给客户返回配置信息data
 
 返回 data 部分数据格式如下
 
@@ -79,16 +74,6 @@ rtc.on('login_success', function (data) {
 
 初始化sdk验证失败
 
-```javascript
- rtc.on('login_failed', function (err) {
- 	// 登录失败
- 	console.error('登录失败',err);
- });
- 
- 
- err会返回失败原因
-```
-
 ## 0.2  加入流房间监听
 
 加入流房间是准备视频流环境，满足用户推拉流需要
@@ -97,27 +82,10 @@ rtc.on('login_success', function (data) {
 
 加入房间成功，标志着视频流服务已准备完成
 
-```javascript
-rtc.on('conference_join', function (streams) {
-	// 返回值为房间内已存在的流，sdk中已通知应用层订阅
-	console.log('conference_join', streams);
-});
-```
-
-
-
 ### 0.2.2 加入房间失败
 
 加入房间失败，视频流服务准备出错
 
-```javascript
-rtc.on('conference_join_failed', function (err) {
-	// 加入房间失败  err为错误原因
-	console.log('加入房间失败',err);
-});
-
-
-```
 
 # 1. 流相关方法
 
@@ -1459,9 +1427,7 @@ rtc.getHistory({
 当老师角色调用开启直播接口后，房间内所有人都会监听到该事件
 
 ```javascript
-rtc.on('publish_stream' function(str){
-    console.log('直播已开启');
-});
+ mSocket.on(“publish_stream”, mStartLiveListener);
 ```
 
 ### 2.2.2 监听通知结束直播事件
@@ -1469,9 +1435,7 @@ rtc.on('publish_stream' function(str){
 当老师角色调用关闭直播接口后，房间内所有人都会监听到该事件
 
 ```javascript
-rtc.on('end_stream' function(str){
-    console.log('直播已关闭');
-});
+ mSocket.on(“end_stream”, mStopLiveListener);
 ```
 
 ### 2.2.3 监听通人员列表变更事件
@@ -1479,7 +1443,5 @@ rtc.on('end_stream' function(str){
 当有人员上下麦或人员进出房间时会收到该事件
 
 ```javascript
-rtc.on('online_users' function(data){
-    console.log(data);
-});
+onLineUsers = ParseUtil.parseOnLineUsers(queue, mRoomContext.getOnLineUsers());
 ```
