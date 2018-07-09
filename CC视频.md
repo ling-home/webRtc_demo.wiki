@@ -92,518 +92,130 @@ join登录成功以后，给客户返回配置信息data
 ## 1.1 本地流相关方法
 
 ### 1.1.1 创建本地流
-
+创建本地流，需要
 ```javascript
-rtc.createLocalStream(object);
+ public CCStream createLocalStream(@NonNull LocalStreamConfig config) throws StreamException {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明                         | 是否必须 |
 | ---------- | -------- | ---------------------------- | -------- |
-| streamName | String   | 创建本地流名称               | 必选     |
-| createData | object   | 创建本地流自定义参数         | 可选     |
-| success    | function | 创建本地流成功回调（含参数） | 必选     |
-| fail       | function | 创建本地流失败回调（含参数） | 可选     |
+| config    | LocalStreamConfig | 创建本地流自定义参数         | 必选     |
+
+### 1.1.2 关闭远程流声音
 
 ```javascript
-object:为创建本地流参数对象，包含以下属性
-* （必选）streamName 创建本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-
-
-* （可选） createData 选用特定音视频设备创建本地流，数据类型（object），不选该参数，系统自动识别设备
-object.createData = {
-        video:{
-            device: 'camera',         //固定配置，使用摄像头
-            resolution: 'hd720p',     //分辨率  'unspecified'、'sif'、'vga'、'hd720p'、'hd1080p'
-            deviceId: 'xxxxxxxxxx'    
-        }, //如果video：false ，则表示不开启视频
-        audio: {
-			 deviceId: 'xxxxxxxxxx'
-		}     //是否创建音频，可直接传入对象，参数为设备ID，也可以直接传入布尔值true/false 表示是否创建音频
-    }
-  
-* （必选）success 成功回调
-object.success = function(stream){
-    // 返回值为创建的本地流对象
-    stream.show(id);  // 将本地流显示在元素id值为id的盒子中
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.createLocalStream({
-	streamName: 'main',
-	success: function(stream){
-    	stream.show('id');  // 将本地流显示在元素id值为id的盒子中
-    },
-    fail: function(str){
-    	console.log(str);
-    }
-});
-```
-
-### 1.1.2 关闭本地流声音
-
-```javascript
-rtc.pauseAudio(object);
+public void pauseAudio(@NonNull CCStream stream, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明       | 是否必须 |
 | ---------- | -------- | ---------- | -------- |
-| streamName | String   | 本地流名称 | 必选     |
+| stream   | CCStream | 远程流 | 必选     |
 | success    | function | 成功回调   | 可选     |
 | fail       | function | 失败回调   | 可选     |
 
-```javascript
-object:为对象，包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-	
-* （可选）success 成功回调
-object.success = function(){
-    
-}
 
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
+### 1.1.3 开启远程流声音
 
 ```javascript
-rtc.pauseAudio({
-	streamName: 'main',
-	success: function(){
-	
-    },
-    fail: function(str){
-    	console.log(str);
-    }
-});
-```
-
-### 1.1.3 开启本地流声音
-
-```javascript
-rtc.playAudio(object);
+  public void playAudio(@NonNull CCStream stream, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明       | 是否必须 |
 | ---------- | -------- | ---------- | -------- |
-| streamName | String   | 本地流名称 | 必选     |
+| stream     | CCStream | 本地流名称 | 必选     |
 | success    | function | 成功回调   | 可选     |
 | fail       | function | 失败回调   | 可选     |
-
-```javascript
-object:为对象，包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-	
-* （可选）success 成功回调
-object.success = function(){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.playAudio({
-	streamName: 'main',
-	success: function(){
-	
-    },
-    fail: function(str){
-    	console.log(str);
-    }
-});
-```
 
 ### 1.1.4 关闭本地流视频画面
 
 ```javascript
-rtc.pauseVideo(object);
+ public void pauseVideo(@NonNull CCStream stream, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明       | 是否必须 |
 | ---------- | -------- | ---------- | -------- |
-| streamName | String   | 本地流名称 | 必选     |
+| stream     | CCStream | 本地流名称 | 必选     |
 | success    | function | 成功回调   | 可选     |
 | fail       | function | 失败回调   | 可选     |
-
-```javascript
-object:为对象，包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-	
-* （可选）success 成功回调
-object.success = function(){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.pauseVideo({
-	streamName: 'main',
-	success: function(){
-	
-    },
-    fail: function(str){
-    	console.log(str);
-    }
-});
-```
 
 ### 1.1.5 开启本地流视频画面
 
 ```javascript
-rtc.playVideo(object);
+public void playVideo(@NonNull CCStream stream, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明       | 是否必须 |
 | ---------- | -------- | ---------- | -------- |
-| streamName | String   | 本地流名称 | 必选     |
+| stream     | CCStream | 本地流名称 | 必选     |
 | success    | function | 成功回调   | 可选     |
 | fail       | function | 失败回调   | 可选     |
 
-```javascript
-object:为对象，包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-	
-* （可选）success 成功回调
-object.success = function(){
-    
-}
 
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
+### 1.1.6 销毁本地流的资源
 
 ```javascript
-rtc.playVideo({
-	streamName: 'main',
-	success: function(){
-	
-    },
-    fail: function(str){
-    	console.log(str);
-    }
-});
-```
-
-### 1.1.6 结束本地流
-
-```javascript
-rtc.closeVideo(object);
-```
-
-参数说明：
-
-| 参数名称   | 参数类型 | 说明       | 是否必须 |
-| ---------- | -------- | ---------- | -------- |
-| streamName | String   | 本地流名称 | 必选     |
-| success    | function | 成功回调   | 可选     |
-| fail       | function | 失败回调   | 可选     |
-
-```javascript
-object:为对象，包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-	
-* （可选）success 成功回调
-object.success = function(){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.closeVideo({
-	streamName: 'main',
-	success: function(){
-	
-    },
-    fail: function(str){
-    	console.log(str);
-    }
-});
+public void destoryLocalStream() {
 ```
 
 ### 1.1.7  推送本地流
 
 ```javascript
-rtc.publish(object);
+  public synchronized void publish(final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明               | 是否必须 |
 | ---------- | -------- | ------------------ | -------- |
-| streamName | String   | 本地流名称         | 必选     |
-| audioRate  | Number   | 音频推送码率       | 可选     |
-| videoRate  | Number   | 视频推送码率       | 可选     |
 | success    | function | 成功回调（含参数） | 可选     |
 | fail       | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-* （可选）audioRate 音频码率（50 - 200）数据类型（Number）,默认50
-* （可选）videoRate 音频码率（50 - 2000）数据类型（Number）,默认200
-* （可选）successed 成功回调
-object.success = function(stream){
-    // 返回值为流对象
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.publish({
-	streamName: 'main',
-	videoRate: 300,
-	audioRate: 50,
-	success: function(stream){
-		console.log('本地流推送成功', stream.id());
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.1.8  取消推送本地流
 
 ```javascript
-rtc.unPublish(object);
+ private synchronized void _publish(final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称   | 参数类型 | 说明               | 是否必须 |
 | ---------- | -------- | ------------------ | -------- |
-| streamName | String   | 本地流名称         | 必选     |
 | success    | function | 成功回调（含参数） | 可选     |
 | fail       | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object 包含以下属性
-* （必选）streamName 本地流名称，数据类型（String），可选参数值为 'main'、'assist'、'picture'	
-	此参数为区分多条本地流操作，如果本地只创建一条流，就使用'main'
-* （可选）success 成功回调
-object.success = function(id){
-    // 返回值为流对象id
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.unPublish({
-	streamName: 'main',
-	
-	success: function(id){
-		console.log('取消本地流推送成功',id);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-
-
-### 1.1.8  推送桌面共享
-
-```javascript
-rtc.publishShareStream(object);
-使用说明：1.该功能需要https环境  2.需要使用含有域名的插件
-```
-
-参数说明：
-
-| 参数名称  | 参数类型 | 说明               | 是否必须 |
-| --------- | -------- | ------------------ | -------- |
-| audioRate | Number   | 音频推送码率       | 可选     |
-| videoRate | Number   | 视频推送码率       | 可选     |
-| success   | function | 成功回调（含参数） | 可选     |
-| fail      | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （可选）audioRate 音频码率（50 - 200）数据类型（Number）,默认50
-* （可选）videoRate 音频码率（50 - 2000）数据类型（Number）,默认200
-* （可选）success 成功回调
-object.success = function(stream){
-    // 返回值为流对象
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.publishShareStream({
-	videoRate: 300,
-	audioRate: 50,
-	success: function(stream){
-		console.log('推送桌面共享成功', stream.id());
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-### 1.1.9 关闭桌面共享
-
-```javascript
-rtc.unPubShareStream();
-```
-
-使用说明：此方法用于关闭已开启的桌面共享
-
-关闭桌面共享目前提供两种方法：
-
-1. 直接关闭浏览器桌面共享控制条
-2. 调用关闭桌面api实现关闭
-
-使用例子：
-
-```javascript
-rtc.unPubShareStream();
-```
 
 ## 1.2 远程流方法
 
 ### 1.2.1 订阅远程流
 
 ```javascript
-rtc.trySubscribeStream(object);
+public synchronized void SubscribeStream(CCStream remoteStream, CCAtlasCallBack<CCStream> callBack)
+            throws StreamException {
 ```
 
 参数说明：
 
 | 参数名称  | 参数类型 | 说明                                 | 是否必须 |
 | --------- | -------- | ------------------------------------ | -------- |
-| tryStream | object   | 要订阅的流对象                       | 必选     |
-| tryData   | Number   | 选择音视频订阅项（默认音视频都订阅） | 可选     |
-| success   | function | 成功回调（含参数）                   | 可选     |
+| remoteStream | CCStream | 要订阅的流对象                    | 必选     |
+| success   | CCStream | 成功回调（含参数）                   | 可选     |
 | fail      | function | 失败回调（含参数）                   | 可选     |
-
-```javascript
-object:为对象，包含以下属性
-*  (必选)tryStream 要订阅的流对象
-*  (可选)tryData 要订阅的流参数
-object.tryData = {
-	video: false,    //是否订阅视频     true  、 false
-	audio: true     //是否适用音频     true  、 false  
-}
-* （可选）success 成功回调
-object.success = function(stream){
-    // 返回值为已订阅流对象
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.trySubscribeStream({
-	tryStream: stream,
-	success: function(stream){
-		console.log('订阅流成功', stream.id());
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.2.2 取消订阅远程流
 
 ```javascript
-rtc.unSubscribeStream(object);
+ public synchronized void unSubscribeStream(CCStream remoteStream, CCAtlasCallBack<Void>
+            callBack) throws StreamException {
 ```
 
 参数说明：
@@ -614,49 +226,6 @@ rtc.unSubscribeStream(object);
 | success     | function | 成功回调（含参数） | 可选     |
 | fail        | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:对象，包含以下属性
-*  (必选)unSubStream 要取消订阅的流对象
-* （可选）success 成功回调
-object.success = function(stream){
-    // 返回值为已取消订阅流对象
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.unSubscribeStream({
-	unSubStream: stream,
-	success: function(stream){
-		console.log('取消订阅流成功', stream.id());
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-### 1.2.3 结束远程流
-
-```javascript
-rtc.closeRemoteStreams();
-```
-
-使用说明：此方法用于关闭已订阅的远程流通道，建议在卸载页面的时候使用
-
-使用例子：
-
-```javascript
-rtc.closeRemoteStreams();
-```
 
 ## 1.3 监听流相关事件
 
