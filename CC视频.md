@@ -726,7 +726,7 @@ rtc.on('stream_removed', function (stream) {
 直播开启后，讲师端推流成功后，可以调用该方法，将房间内的流推入cdn平台
 
 ```javascript
-rtc.addExternalOutput(object);
+ public void addExternalOutput(@NonNull String serverUrl, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
@@ -734,49 +734,16 @@ rtc.addExternalOutput(object);
 | 参数名称 | 参数类型 | 说明               | 是否必须 |
 | -------- | -------- | ------------------ | -------- |
 | url      | String   | 推流地址           | 可选     |
-| streamId | String   | 推流id             | 可选     |
 | success  | function | 成功回调（含参数） | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:包含以下属性
-* （可选）url 推流地址 有该配置项则推到指定地址，没有，则推至默认地址
-object.url = 'xxxxxxxxx';
-
-* （可选）streamId 需要推的流id  不传，默认推合流，指定后，推指定的流
-object.streamId = 'xxxxxx'
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.addExternalOutput({
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.2 取消推流至cdn平台
 
 讲师端调用推流至cdn平台成功后，如果要取消推送，可以调用该方法
 
 ```javascript
-rtc.removeExternal(object);
+ public void removeExternalOutput(@NonNull String serverUrl, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
@@ -787,41 +754,11 @@ rtc.removeExternal(object);
 | success  | function | 成功回调（含参数） | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:包含以下属性
-* （可选）url 推流地址 有该配置项则推到指定地址，没有，则推至默认地址
-object.url = 'xxxxxxxxx';
-
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.removeExternal({
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.3 更新推流平台地址
 
 ```javascript
-rtc.updateExternalOutput(object);
+ public void updateExternalOutput(@NonNull String serverUrl, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
@@ -832,375 +769,85 @@ rtc.updateExternalOutput(object);
 | success  | function | 成功回调（含参数） | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:包含以下属性
-* （必选）url 推流地址
-object.url = 'xxxxxxxxx';
-
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.updateExternalOutput({
-	url: 'xxxxxxxxxxxx',
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.4 mix 流
 
-此方法只有讲师角色有权限调用，将流合并入混流
+此方法只有讲师角色有权限调用，将本地流合并入混流
 
 ```javascript
-rtc.mix(object);
+public void mix(final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称 | 参数类型 | 说明               | 是否必须 |
 | -------- | -------- | ------------------ | -------- |
-| stream   | Object   | 要混合的流对象     | 必选     |
 | success  | function | 成功回调（含参数） | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （必选）stream 要混合的流对象
-object.stream = stream;
-
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.mix({
-	stream: stream,
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.5 unMix 流
 
 此方法只有讲师角色有权限调用，将已加入混流的流取消混流
 
 ```javascript
-rtc.unMix(object);
+public void unmix(final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称 | 参数类型 | 说明               | 是否必须 |
 | -------- | -------- | ------------------ | -------- |
-| stream   | Object   | 要取消混合的流对象 | 必选     |
 | success  | function | 成功回调（含参数） | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （必选）stream 要取消混合的流对象
-object.stream = stream;
-
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.unMix({
-	stream: stream,
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.6 设置混流位置
 
 此方法只有讲师角色有权限调用，为已加入混流的流设置显示区域
 
 ```javascript
-rtc.setRegion(object);
+public void setRegion(@NonNull CCStream stream, final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
 
 | 参数名称  | 参数类型 | 说明               | 是否必须 |
 | --------- | -------- | ------------------ | -------- |
-| regionObj | Object   | 设置混流参数       | 必选     |
+| stream | stream | 设置混流参数       | 必选     |
 | success   | function | 成功回调（含参数） | 可选     |
 | fail      | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:包含以下属性
-* （必选）regionObj  设置混流参数
-object.regionObj = {
-    id：'xxxxxxxxxxx',   // 需要设置的流id
-    region: '1'    //显示区域，默认 '1'
-};
-
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.setRegion({
-	regionObj: {
-        id：'xxxxxxxxxxx', 
-    	region: '1'
-	},
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.7 获取混流位置
 
 此方法只有讲师角色有权限调用，获取已加入混流的流的显示区域
 
 ```javascript
-rtc.getRegion(object);
+ public void getRegion(@NonNull CCStream stream, final CCAtlasCallBack<String> callBack) {
 ```
 
 参数说明：
 
 | 参数名称  | 参数类型 | 说明               | 是否必须 |
 | --------- | -------- | ------------------ | -------- |
-| regionObj | Object   | 获取混流位置参数   | 必选     |
+| stream    | stream   | 获取混流位置参数   | 必选     |
 | success   | function | 成功回调（含参数） | 可选     |
 | fail      | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （必选）regionObj  设置混流参数
-object.regionObj = {
-    id：'xxxxxxxxxxx'  // 需要获取位置的流id
-};
-
-* （可选）success 成功回调
-object.success = function(str){
-    
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.getRegion({
-	regionObj: {
-        id：'xxxxxxxxxxx'
-	},
-	success: function(str){
-		console.log(str);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 1.4.8 获取单条流状态
 
 此方法用于获取已经订阅到或已经推出去的流对象的音视频状态
 
 ```javascript
-rtc.getConnectionStats(object);
+ public void getConnectionStats(@NonNull CCStream stream, final CCAtlasCallBack<ConnectionStatsWrapper> callBack) {
 ```
 
 参数说明：
 
 | 参数名称 | 参数类型 | 说明                           | 是否必须 |
 | -------- | -------- | ------------------------------ | -------- |
-| stream   | Object   | 已经订阅到或已经推出去的流对象 | 必选     |
+| stream   | stream   | 已经订阅到或已经推出去的流对象 | 必选     |
 | success  | function | 成功回调（含参数）             | 可选     |
 | fail     | function | 失败回调（含参数）             | 可选     |
-
-```javascript
-object:包含以下属性
-* （必选）regionObj  设置混流参数
-object.stream = stream;
-
-* （可选）success 成功回调
-object.success = function(data){
-    // data 包含音视频详细参数
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.getConnectionStats({
-	stream: stream,
-	success: function(data){
-		console.log(data);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-### 1.4.9 开启服务端视频录制
-
-此方法由讲师角色推流成功后调用，用于在服务端备份录制房间内视频
-
-```javascript
-rtc.startRecorder(object);
-```
-
-参数说明：
-
-| 参数名称 | 参数类型 | 说明               | 是否必须 |
-| -------- | -------- | ------------------ | -------- |
-| success  | function | 成功回调（含参数） | 可选     |
-| fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(id){
-    // 返回录制文件id
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.startRecorder({
-	success: function(id){
-		console.log(id);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-### 1.4.10 关闭服务端视频录制
-
-此方法由讲师角色结束直播后调用，用于停止在服务端备份录制房间内视频
-
-```javascript
-rtc.stopRecorder(object);
-```
-
-参数说明：
-
-| 参数名称 | 参数类型 | 说明               | 是否必须 |
-| -------- | -------- | ------------------ | -------- |
-| success  | function | 成功回调（含参数） | 可选     |
-| fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(id){
-    // 返回录制文件id
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.stopRecorder({
-	success: function(id){
-		console.log(id);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-
 
 # 2. 直播间操作api
 
@@ -1211,7 +858,7 @@ rtc.stopRecorder({
 直播开启接口由老师角色去控制
 
 ```javascript
-rtc.startLive(object);
+ public void startLive(final CCAtlasCallBack<Void> callBack) {
 ```
 
 参数说明：
@@ -1221,40 +868,13 @@ rtc.startLive(object);
 | success  | function | 成功回调（含参数） | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
 
-```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(data){
-    // 返回值对象，包含直播id
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.startLive({
-	success: function(data){
-		console.log('开启直播成功', data);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
 
 ### 2.1.2 关闭直播
 
 直播关闭接口由老师角色去控制
 
 ```javascript
-rtc.stopLive(object);
+public void stopLive(final CCAtlasCallBack<Void> callBack)
 ```
 
 参数说明：
@@ -1264,159 +884,13 @@ rtc.stopLive(object);
 | success  | function | 成功回调           | 可选     |
 | fail     | function | 失败回调（含参数） | 可选     |
 
+
+### 2.1.3 判断直播是否开启
+老师端是否开启了直播，返回true开始直播，false结束直播
 ```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(){
-
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为失败原因，字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.stopLive({
-	success: function(){
-		console.log('关闭直播成功');
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
-```
-
-### 2.1.3 查询直播是否开启
-
-```javascript
-rtc.getLiveStat(object);
-```
-
-参数说明：
-
-| 参数名称 | 参数类型 | 说明               | 是否必须 |
-| -------- | -------- | ------------------ | -------- |
-| success  | function | 成功回调（含参数） | 可选     |
-| fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(data){
-	// data包含直播id
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.getLiveStat({
-	success: function(data){
-		console.log('直播开启状态');
-	},
-	fail: function(str){
-		console.log('直播关闭状态或查询直播失败', str);
-	}
-});
-```
-
-### 2.1.4 获取设备列表
-
-用于获取当前浏览器可用音视频设备
-
-```javascript
-rtc.getDevice(object);
-```
-
-参数说明：
-
-| 参数名称 | 参数类型 | 说明               | 是否必须 |
-| -------- | -------- | ------------------ | -------- |
-| success  | function | 成功回调（含参数） | 可选     |
-| fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(data){
-	// 返回可用设备列表
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.getDevice({
-	success: function(data){
-		console.log('获取成功', data);
-	},
-	fail: function(str){
-		console.log('直播关闭状态或查询直播失败', str);
-	}
-});
-```
-
-### 2.1.5 获取历史记录
-
-用于获取当前直播中房间的文档翻页，画笔，聊天的历史记录
-
-```javascript
-rtc.getHistory(object);
-```
-
-参数说明：
-
-| 参数名称 | 参数类型 | 说明               | 是否必须 |
-| -------- | -------- | ------------------ | -------- |
-| success  | function | 成功回调（含参数） | 可选     |
-| fail     | function | 失败回调（含参数） | 可选     |
-
-```javascript
-object:包含以下属性
-* （可选）success 成功回调
-object.success = function(data){
-	// 返回数据
-}
-
-* （可选）fail 失败回调
-object.fail = function(str){
-    // 返回值为字符串类型
-    console.log(str)；
-}
-
-```
-
-使用例子：
-
-```javascript
-rtc.getHistory({
-	success: function(data){
-		console.log('获取成功', data);
-	},
-	fail: function(str){
-		console.log(str);
-	}
-});
+ public boolean isRoomLive() {
+        return mLiveStatus == 1;
+    }
 ```
 
 ##2.2 被动监听事件
