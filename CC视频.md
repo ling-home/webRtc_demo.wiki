@@ -86,7 +86,117 @@ join登录成功以后，给客户返回配置信息data
 
 加入房间失败，视频流服务准备出错
 
+### 0.3 socke.io监听事件
+监听pusher的监听事件
+### 0.3.1 画板组件监听
+监听画板pusher事件
+```javascript
+ mSocket.on(“page_change”, mPageChangeListener);
+ mSocket.on(“animation_change”,mPPtAnimationListener);
+ mSocket.on(“draw”, mDrawListener);
+```
+获取到pusher数据以后，通知画板组件处理
+```javascript
+/**
+     * 画板和文档接口
+     */
+    public interface OnDocViewListener {
+        /**
+         * 画板和普通ppt以及图片展示
+         */
+        void onImageView(String json);
+        /**
+         * ppt动画展示
+         */
+        void onWebView(String json);
+        /**
+         * 画笔数据
+         */
+        void onDrawData(String json);
+    }
+```
+### 0.3.2 聊天组件监听
+监听聊天pusher事件
+```javascript
+   mSocket.on("chat_message", mChatMessageListener);
+   mSocket.on("media_chat", mChatImageListener);
+```
+获取到pusher数据以后，通知聊天组件处理
+```javascript
+ /**
+     * 聊天组件化监听器
+     */
+    public interface onChatListener{
 
+        /**
+         * 聊天信息通知
+         * @param message
+         */
+        void onChatMessage(String message);
+
+        /**
+         * 发送图片通知
+         */
+        void onChatImage(String image);
+
+        /**
+         * 禁言单个通知
+         *监听switch_user_settings pusher事件
+         * @param userid      当前被老师操作的用户id
+         * @param isAllowChat <ul><li>true解除禁言</li><li>false禁言</li></ul>
+         */
+        void onGagOne(String userid, boolean isAllowChat);
+
+        /**
+         * 禁言全体通知
+         *监听room_context pusher事件
+         * @param isAllowChat <ul><li>true老师解除全体禁言</li><li>false老师开启全体禁言</li></ul>
+         */
+        void onGag(boolean isAllowChat);
+    }
+```
+### 0.3.3 排麦组件监听
+监听排麦pusher事件
+```javascript
+ mSocket.on("room_context", mRoomContextListener);
+ mSocket.on( "kick_out", mKickOutListener);
+ mSocket.on("speak_context", mQueueMaiListener);
+```
+获取到pusher数据以后，通知排麦组件处理麦序逻辑
+```javascript
+/**
+     * 排麦组件监听事件
+     */
+    public interface OnBarLeyListener {
+        /**
+         * roomContext事件
+         * @param roomContext
+         */
+        void onRoomContext(String roomContext);
+
+        /**
+         * speaker_context事件
+         * @param queueMai
+         */
+        void onQueueMai(String queueMai);
+
+        /**
+         * 监听switch_settings pusher事件的classtype字段
+         * 连麦模式更新通知
+         *
+         * @param mode {@link #LIANMAI_MODE_NAMED},{@link #LIANMAI_MODE_FREE}
+         */
+        void onUpdate(@LianmaiMode int mode);
+
+        /**
+         * 举手通知
+         *
+         * @param userid   举手的用户
+         * @param isHandup <ul><li>true举手</li><li>false取消举手</li></ul>
+         */
+        void onHandup(String userid, boolean isHandup);
+    }
+```
 # 1. 流相关方法
 
 ## 1.1 本地流相关方法
