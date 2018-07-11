@@ -486,25 +486,19 @@ mAtlasClient.unSubscribeStream(mStream, new CCAtlasCallBack<Void>() {
 
 白板文档功能：
 * 白板文档的方法：
-* 白板文档组件的实体类：
-   1、获取白板文档组件的实例：mDocViewManager = DocViewManager.getInstance();
-   2、展示白板文档的控件：引用docview和webview控件
+* 白板文档组件的实体类：1、获取白板文档组件的实例：mDocViewManager = DocViewManager.getInstance(); 2、展示白板文档的控件：引用docview和webview控件
 
 ### 4.14 聊天
 
 聊天功能：
 * 聊天的方法：
-* 聊天组件的实体类：
-  1、获取聊天组件的实例：mChatManager = ChatManager.getInstance();
-  2、监听聊天时间的文本、表情以及图片：mChatManager.setOnChatListener(mChatList);
+* 聊天组件的实体类：1、获取聊天组件的实例：mChatManager = ChatManager.getInstance(); 2、监听聊天时间的文本、表情以及图片：mChatManager.setOnChatListener(mChatList);
 
 ### 4.15排麦
 
 排麦功能：
 * 排麦方法：
-* 排麦组件的实例类： 
-  1、获取排麦组件的实体类： mBarLeyManager = BarLeyManager.getInstance();
-  2、监听排麦的流服务：mBarLeyManager.setOnNotifyStreamListener(mClientObserver);
+* 排麦组件的实例类： 1、获取排麦组件的实体类： mBarLeyManager = BarLeyManager.getInstance(); 2、监听排麦的流服务：mBarLeyManager.setOnNotifyStreamListener(mClientObserver);
 
 ## 5.API查询
 Doc目录打开index.html文件
