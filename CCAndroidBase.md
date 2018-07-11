@@ -177,9 +177,9 @@ compile files('libs/ccclassroom-barleymodule.jar')
         @Override
         public void onStreamRemoved(CCStream stream) {
             Log.e(TAG, "onStreamRemoved: [ " + stream.getStreamId() + " ]");
-            if (stream.getStreamType() == CCStream.REMOTE_MIX) {
+            if (stream.getStreamType() != CCStream.REMOTE_MIX) {
                 mStream = null;
-                mAtlasClient.unsubcribe(stream, null);
+                mAtlasClient.unSubscribeStream(stream, null);
             }
         }
 
@@ -304,7 +304,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
 
 下面代码是订阅流接口：
 ```java
- mAtlasClient.subscribe(mStream, new CCAtlasCallBack<CCStream>() {
+ mAtlasClient.SubscribeStream(mStream, new CCAtlasCallBack<CCStream>() {
              @Override
             public void onSuccess(CCStream stream) {
                dismissProgress();
@@ -329,7 +329,7 @@ mAtlasClient.join(sessionid, userAccount, new CCAtlasCallBack<CCBaseBean>() {
 
 下面是取消订阅流接口代码：
 ```java
-mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
+mAtlasClient.unSubscribeStream(mStream, new CCAtlasCallBack<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
                         dismissProgress();
@@ -404,11 +404,11 @@ mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
 
 从atlas服务端拉流：
 * 拉流方法 void subscribe() 
-* 拉流接口 mAtlasClient.subscribe(mStream, new CCAtlasCallBack<CCStream>())
+* 拉流接口 mAtlasClient.SubscribeStream(mStream, new CCAtlasCallBack<CCStream>())
 
 取消从atlas服务端拉流：
 * 取消拉流方法 void subscribe() 
-* 取消拉流接口 mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>())
+* 取消拉流接口 mAtlasClient.unSubscribeStream(mStream, new CCAtlasCallBack<Void>())
 ### 4.6 添加RTMP推流/取消RTMP推流
 
 添加RTMP流到atlas服务端：
@@ -481,6 +481,24 @@ mAtlasClient.unsubcribe(mStream, new CCAtlasCallBack<Void>() {
 
 * 拍照方法void takePic()
 * 拍照接口mLocalRenderer.getBitmap(new CCSurfaceRenderer.OnShotCallback())
+
+###4.13 白板和文档
+
+白板文档功能：
+* 白板文档的方法：
+* 白板文档插件化：引用docview和webview控件
+
+###4.14 聊天
+
+聊天功能：
+* 聊天的方法：
+* 聊天插件化
+
+###4.15排麦
+
+排麦功能：
+* 排麦方法：
+* 排麦插件化
 
 ## 5.API查询
 Doc目录打开index.html文件
