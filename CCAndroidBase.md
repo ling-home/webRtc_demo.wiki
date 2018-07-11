@@ -482,19 +482,19 @@ mAtlasClient.unSubscribeStream(mStream, new CCAtlasCallBack<Void>() {
 * 拍照方法void takePic()
 * 拍照接口mLocalRenderer.getBitmap(new CCSurfaceRenderer.OnShotCallback())
 
-###4.13 白板和文档
+### 4.13 白板和文档
 
 白板文档功能：
 * 白板文档的方法：
 * 白板文档插件化：引用docview和webview控件
 
-###4.14 聊天
+### 4.14 聊天
 
 聊天功能：
 * 聊天的方法：
 * 聊天插件化
 
-###4.15排麦
+### 4.15排麦
 
 排麦功能：
 * 排麦方法：
