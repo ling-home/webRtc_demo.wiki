@@ -412,7 +412,7 @@ public void setRegion(@NonNull CCStream stream, final CCAtlasCallBack<Void> call
 | userid   | String  | 用户ID             | 必选     |
 | callBack | CCAtlasCallBack  | 回调      | 可选     |
 
-# 2. 直播间操作api
+# 2. 公有的SDK接口
 
 ## 2.1 主动调用事件
 
