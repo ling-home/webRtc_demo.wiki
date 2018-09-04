@@ -499,3 +499,81 @@ public void stopLive(final CCAtlasCallBack<Void> callBack)
         }
     };
 ```
+
+# 3、音视频属性流程
+## 1、视频
+### 1.1 开启或者关闭指定用户id的学生视频，该接口是老师端操作
+```
+public boolean toggleVideo(boolean flag, @NonNull String userId)
+```
+| 参数 | 参数说明  | 
+| -------- | -------- | 
+| flag     | true：开始视频，false;关闭视频| 
+| userId   | 指定的用户id| 
+
+### 1.2 开启视频
+```
+public void enableVideo(boolean isDoBroadcast)
+```
+| 参数 | 参数说明  | 
+| -------- | -------- | 
+| isDoBroadcast| 是否通知其他用户| 
+
+### 1.3 关闭视频
+```
+public void disableVideo(boolean isDoBroadcast)
+```
+| 参数 | 参数说明  | 
+| -------- | -------- | 
+| isDoBroadcast| 是否通知其他用户| 
+
+## 2、音频
+### 2.1 开启或者关闭指定用户id的学生音频，该接口是老师端操作
+```
+public boolean toggleAudio(boolean flag, @NonNull String userId)
+```
+| 参数 | 参数说明  | 
+| -------- | -------- | 
+| flag     | true：开始音频，false;关闭音频| 
+| userId   | 指定的用户id| 
+### 2.2 开启音频
+```
+public void enableAudio(boolean isDoBroadcast)
+```
+| 参数 | 参数说明  | 
+| -------- | -------- | 
+| isDoBroadcast| 是否通知其他用户| 
+### 2.3 关闭音频
+```
+public void disableAudio(boolean isDoBroadcast)
+```
+| 参数 | 参数说明  | 
+| -------- | -------- | 
+| isDoBroadcast| 是否通知其他用户| 
+
+## 3、音视频更新通知，回调给应用层
+### 3.1 学生多媒体状态被动变化回调
+需要去设置监听多媒体事件
+```
+public void setOnMediaListener(OnMediaListener onMediaListener)
+
+public interface OnMediaListener{
+    /**
+     * 麦克风更新通知
+     *
+     * @param userid       当前操作的用户id
+     * @param isAllowAudio <ul><li>true开启麦克风</li><li>false关闭麦克风</li></ul>
+     * @param isSelf       <ul><li>true是自己</li><li>false不是自己</li></ul>
+     */
+    void onAudio(String userid, boolean isAllowAudio, boolean isSelf);
+
+    /**
+     * 摄像头更新通知
+     *
+     * @param userid       当前操作的用户id
+     * @param isAllowVideo <ul><li>true开启摄像头</li><li>false关闭摄像头</li></ul>
+     * @param isSelf       <ul><li>true是自己</li><li>false不是自己</li></ul>
+     */
+    void onVideo(String userid, boolean isAllowVideo, boolean isSelf);
+}
+```
