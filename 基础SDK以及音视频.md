@@ -522,8 +522,11 @@ public void stopLive(final CCAtlasCallBack<Void> callBack)
 ```
 
 ### 2.2.3 学员举手通知
+
 人员在举手连麦模式下，举手通知事件
+
 首先获取举手通知事件：ccAtlasClient.setOnUserHand(mUserHand);
+
 使用例子：（demo里有实现的代码逻辑，可供参考）
 
 ```
@@ -537,7 +540,9 @@ public void stopLive(final CCAtlasCallBack<Void> callBack)
 ```
 
 ### 2.2.4 用户自定义pusher 事件
+
 首先设置自己的pusher事件：
+
 ```
  JSONObject data = new JSONObject();
         try {
@@ -548,8 +553,11 @@ public void stopLive(final CCAtlasCallBack<Void> callBack)
             e.printStackTrace();
         }
 ```
+
 监听自己的pusher事件：ccAtlasClient.setOnPublishMessageListener(mPublishMessage);
+
 使用例子：（demo里有实现的代码逻辑，可供参考）
+
 ```
 //用户监听自己设置的socket事件
     private CCAtlasClient.OnPublishMessageListener mPublishMessage = new CCAtlasClient.OnPublishMessageListener() {
