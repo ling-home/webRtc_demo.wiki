@@ -196,10 +196,9 @@ compile files('libs/ccclassroom-barleymodule.jar')
 
 ```java
   private void createLocalStream() {
-        LocalStreamConfig config = new LocalStreamConfig.LocalStreamConfigBuilder().build();
-        isFront = config.cameraType == LocalStreamConfig.CAMERA_FRONT;
         try {
-            mLocalStream = mAtlasClient.createLocalStream(config);
+            ccAtlasClient.setCameraType(LocalCameraStreamParameters.CameraType.FRONT);
+            ccAtlasClient.createLocalStream(ccAtlasClient.getMediaMode());
         } catch (StreamException e) {
             showToast(e.getMessage());
         }
