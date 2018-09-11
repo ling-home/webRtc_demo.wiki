@@ -499,6 +499,70 @@ public void stopLive(final CCAtlasCallBack<Void> callBack)
         }
     };
 ```
+### 2.2.2 用户加入房间、退出房间通知
+
+人员加入房间/退出房间通知事件
+
+首先获取加入/退出房间监听事件：ccAtlasClient.setOnUserRoomStatus(mUpdateUserList);
+
+使用例子：（demo里有实现的代码逻辑，可供参考）
+```
+ //人员加入房间/退出房间通知事件
+    private CCAtlasClient.OnUserRoomStatus mUpdateUserList = new CCAtlasClient.OnUserRoomStatus() {
+        @Override
+        public void OnExitRoomUser(CCUserRoomStatus ccUserRoomStatus) {
+            message(ccUserRoomStatus.getUserName() + "退出房间");
+        }
+
+        @Override
+        public void OnJoinRoomUser(CCUserRoomStatus ccUserRoomStatus) {
+            message(ccUserRoomStatus.getUserName() + "加入房间");
+        }
+    };
+```
+
+### 2.2.3 学员举手通知
+人员在举手连麦模式下，举手通知事件
+首先获取举手通知事件：ccAtlasClient.setOnUserHand(mUserHand);
+使用例子：（demo里有实现的代码逻辑，可供参考）
+
+```
+//人员在举手连麦模式下，举手通知事件
+    private CCAtlasClient.OnUserHand mUserHand = new CCAtlasClient.OnUserHand() {
+        @Override
+        public void UserHand(CCUser user) {
+            message(user.getUserName() + "举手了");
+        }
+    };
+```
+
+### 2.2.4 用户自定义pusher 事件
+首先设置自己的pusher事件：
+```
+ JSONObject data = new JSONObject();
+        try {
+            data.put("action","nihao");
+            //用户自己定义socket事件
+            ccAtlasClient.sendPublishMessage(data);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+```
+监听自己的pusher事件：ccAtlasClient.setOnPublishMessageListener(mPublishMessage);
+使用例子：（demo里有实现的代码逻辑，可供参考）
+```
+//用户监听自己设置的socket事件
+    private CCAtlasClient.OnPublishMessageListener mPublishMessage = new CCAtlasClient.OnPublishMessageListener() {
+        @Override
+        public void onPublishMessage(JSONObject object) {
+            try {
+                message(object.getString("action"));
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+    };
+```
 
 # 3、音视频属性流程
 ## 1、视频
@@ -512,6 +576,7 @@ public boolean toggleVideo(boolean flag, @NonNull String userId)
 | userId   | 指定的用户id| 
 
 ### 1.2 开启视频
+开启自己的视频，是否需要通知别人
 ```
 public void enableVideo(boolean isDoBroadcast)
 ```
@@ -520,6 +585,7 @@ public void enableVideo(boolean isDoBroadcast)
 | isDoBroadcast| 是否通知其他用户| 
 
 ### 1.3 关闭视频
+关闭自己的视频，是否需要通知别人
 ```
 public void disableVideo(boolean isDoBroadcast)
 ```
@@ -537,6 +603,7 @@ public boolean toggleAudio(boolean flag, @NonNull String userId)
 | flag     | true：开始音频，false;关闭音频| 
 | userId   | 指定的用户id| 
 ### 2.2 开启音频
+开启自己音频，是否需要通知别人
 ```
 public void enableAudio(boolean isDoBroadcast)
 ```
@@ -544,6 +611,7 @@ public void enableAudio(boolean isDoBroadcast)
 | -------- | -------- | 
 | isDoBroadcast| 是否通知其他用户| 
 ### 2.3 关闭音频
+关闭自己视频，是否需要通知别人
 ```
 public void disableAudio(boolean isDoBroadcast)
 ```
@@ -577,4 +645,3 @@ public interface OnMediaListener{
     void onVideo(String userid, boolean isAllowVideo, boolean isSelf);
 }
 ```
-# 4、
